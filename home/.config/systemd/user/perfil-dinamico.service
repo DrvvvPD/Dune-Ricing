@@ -1,0 +1,13 @@
+[Unit]
+Description=Perfil de energia dinamico (balanced <-> performance segun carga y temperatura)
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 @HOME@/.local/bin/perfil-dinamico.py
+Restart=on-failure
+RestartSec=5
+ExecStopPost=/usr/bin/powerprofilesctl set balanced
+Nice=10
+
+[Install]
+WantedBy=default.target

@@ -44,7 +44,8 @@ for a in apagado barra-dobleclic botones-raton Cairo-Dock deskwidgets esquinas-g
 done
 
 echo "== programas"
-for b in duneterm reglas-ventanas.py x-terminal-emulator fuente iconos inicio-escritorios.sh; do
+copia .config/systemd/user/perfil-dinamico.service   # rendimiento segun carga y temperatura
+for b in duneterm reglas-ventanas.py x-terminal-emulator fuente iconos inicio-escritorios.sh perfil-dinamico.py; do
   copia .local/bin/$b
 done
 for a in cronometro temporizador duneterm reset-polybar firefox; do

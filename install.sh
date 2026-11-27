@@ -143,6 +143,12 @@ if [ ! -d "$HOME/.icons/macOS-Monterey" ]; then
     | tar -xz -C "$HOME/.icons"
 fi
 gtk-update-icon-cache -f -t "$HOME/.local/share/icons/WhiteSur-oscuro" >/dev/null 2>&1 || true
+gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 || true
+# perfil de energia dinamico (balanced <-> performance segun carga)
+if command -v powerprofilesctl >/dev/null; then
+  systemctl --user daemon-reload 2>/dev/null || true
+  systemctl --user enable --now perfil-dinamico.service >/dev/null 2>&1 || true
+fi
 
 # ── 6. ajustes de XFCE / GNOME / Firefox ────────────────────────────────────
 paso "Aplicando tema, iconos y fondo"
