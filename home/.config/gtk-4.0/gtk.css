@@ -1,0 +1,150 @@
+/* Tema GTK4: Orchis + ajustes propios. */
+@import url("file://@HOME@/.config/gtk-4.0/orchis-oro.css");
+
+/* ---------- Nautilus: cristal ----------
+   Fondo translucido (sin desenfoque: GTK4 deja un margen invisible de 12px alrededor
+   de la ventana y picom lo veria como un halo borroso). Radio 16 como todo lo demas.
+   Barra lateral gris oscuro casi negro, sin el tinte naranja de Orchis. */
+.nautilus-window.background.csd,
+.nautilus-window.background.csd:backdrop {
+    background-image: none;
+    background-color: rgba(14, 14, 14, 0.78);
+}
+window.nautilus-window.csd { border-radius: 16px; }
+
+/* panel de la barra lateral (la "tarjeta" de la izquierda) */
+.nautilus-window flap.unfolded > placessidebar,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar {
+    background-color: rgba(24, 24, 24, 0.82);
+}
+/* Orchis le ponia encima naranja al 8 % -> tono amarillento */
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow {
+    background-color: transparent;
+}
+/* fila elegida (Carpeta personal, etc.): gris claro sutil en vez de negro */
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+.nautilus-window .sidebar-pane,
+.nautilus-window .sidebar-pane:backdrop { background-color: transparent; }
+
+/* zona de archivos: sin fondo propio, se ve el cristal de la ventana */
+.nautilus-window .view,
+.nautilus-window gridview,
+.nautilus-window columnview,
+.nautilus-window listview,
+.nautilus-window .nautilus-grid-view,
+.nautilus-window .nautilus-list-view,
+.nautilus-window .nautilus-grid-view gridview,
+.nautilus-window .nautilus-list-view columnview,
+.nautilus-window scrolledwindow,
+.nautilus-window viewport { background-color: transparent; }
+
+/* fila elegida con esquinas redondeadas */
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box {
+    border-radius: 10px;
+}
+
+/* quitar la imagen de Orchis (banda oscura) y dejar una pastilla gris limpia */
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box {
+    border-image: none;
+    background-color: rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+}
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected label,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected label { margin-left: 0; }
+.nautilus-window placessidebar .navigation-sidebar > row { border-radius: 10px; }
+
+/* Pastilla compacta en la fila seleccionada. Orchis hace cada fila de 54 px
+   (etiqueta min-height 54 + margen -8) y la seleccion ocupaba todo ese alto.
+   Ahora la fila mide 32 px + 3 px arriba y abajo (mismo paso de 38 px). */
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable {
+    margin: 3px 0;
+}
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable label,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable label {
+    min-height: 32px;
+}
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable > revealer.sidebar-revealer,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable > revealer.sidebar-revealer {
+    padding-left: 8px;
+    padding-right: 10px;
+}
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable > revealer.sidebar-revealer > box,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable > revealer.sidebar-revealer > box {
+    padding-left: 10px;
+    padding-right: 12px;
+    border-radius: 9999px;
+}
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:hover > revealer > box,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:hover > revealer > box {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:selected > revealer > box {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-radius: 9999px;
+}
+
+/* centrado vertical optico del texto en la pastilla (+3 px) */
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable label,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable label {
+    min-height: 26px;
+    padding-top: 6px;
+}
+/* al pasar el raton no se vuelve naranja: solo el elegido es naranja */
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:hover:not(:selected) image,
+.nautilus-window flap.unfolded > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:hover:not(:selected) label,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:hover:not(:selected) image,
+.nautilus-window .sidebar-pane > toolbarview > placessidebar > scrolledwindow > viewport list.navigation-sidebar > row.activatable:hover:not(:selected) label {
+    color: #f5f5f7;
+}
+
+/* Barra de ruta (arriba): pastilla gris, mismo gris que la barra lateral */
+.nautilus-window #NautilusPathBar,
+.nautilus-window .nautilus-pathbar {
+    background-color: rgba(24, 24, 24, 0.82);
+    border-radius: 9999px;
+    padding: 0 6px;
+    box-shadow: none;
+}
+.nautilus-window .nautilus-pathbar button,
+.nautilus-window .nautilus-path-button {
+    border-radius: 9999px;
+}
+
+/* ---------- Menus contextuales (popover): cristal como los widgets ----------
+   Sin sombra de GTK (el margen transparente impedia el desenfoque de picom):
+   la ventana del menu = el menu; picom pone desenfoque, esquinas 16 y sombra.
+   Fondo negro 50 %, borde = menulib.BORDE_ORO (#faac49 al 30 %), acento dorado. */
+popover.background { background: none; box-shadow: none; margin: 0; padding: 0; }
+popover.background > contents {
+    margin: 0;
+    padding: 7px;
+    background-color: rgba(0, 0, 0, 0.50);
+    border: 1px solid rgba(250, 172, 73, 0.30);
+    border-radius: 16px;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.10);
+    color: #fcf2d9;
+}
+popover.background > arrow {
+    background-color: rgba(0, 0, 0, 0.50);
+    border: 1px solid rgba(250, 172, 73, 0.30);
+    box-shadow: none;
+}
+popover.background modelbutton { border-radius: 9px; color: #fcf2d9; }
+popover.background modelbutton:hover,
+popover.background modelbutton:focus:hover,
+popover.menu modelbutton:selected {
+    background-color: rgba(250, 172, 73, 0.16);
+    color: #faac49;
+}
+popover.background modelbutton:hover accelerator,
+popover.background modelbutton:hover arrow { color: rgba(250, 172, 73, 0.75); }
+popover.background modelbutton:disabled { color: rgba(252, 242, 217, 0.35); }
+popover.background > contents separator { background-color: rgba(250, 172, 73, 0.16); }

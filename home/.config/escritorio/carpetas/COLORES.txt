@@ -1,0 +1,12 @@
+Carpeta "horizonte" (aprobada 2026-11-12 como K4, icono de Archivos con el emblema CHOAM)
+Sacada de la franja luminosa del horizonte del fondo (fondo-dune-luna-2160x1440.png, y 640-760 junto a la luna).
+  frente (degradado vertical): #f5a423 arriba -> #ec7a06 abajo
+  trasera y pestana:           #d26408
+  borde del frente:            blanco 25 %, 2 px (a 512 px)
+Geometria a 512 px: pestana 52,96 170x80 r22; trasera 52,122 408x300 r26; frente 52,152 408x280 r26.
+Para aplicarla a todo el sistema de archivos: recolorear places/scalable/folder*.svg del tema WhiteSur-oscuro
+(ahora #ff7f1a, ver memoria) a estos tonos.
+
+APLICADO 2026-11-12 a todo el tema: recolorear.py sobre ~/.local/share/icons/WhiteSur-oscuro/places/scalable
+(52 SVG; cerradas: degradado por objeto con pestana #d26408 hasta 17,3 %, luego #f5a423 -> #ec7a06;
+abiertas: trasera #d26408, frente #f5a423 -> #ec7a06). Copia previa: ~/.config/escritorio/guardados/carpetas-ff7f1a-1112-0000

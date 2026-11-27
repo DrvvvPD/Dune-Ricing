@@ -1,0 +1,4 @@
+[Desktop Entry]
+Type=Application
+Name=Esquinas GTK
+Exec=python3 @HOME@/.config/escritorio/esquinas_gtk.py

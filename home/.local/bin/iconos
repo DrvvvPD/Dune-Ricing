@@ -1,0 +1,16 @@
+#!/bin/bash
+# iconos <papirus|hatter|NOMBRE-DE-TEMA>
+# Cambia el tema de iconos de todo el sistema: GTK3 (xsettings), GTK4 (gsettings) y rofi.
+# El dock usa su propio tema (WhiteSur-oscuro) y no se toca.
+case "$1" in
+  papirus|"") T=ePapirus-Dark ;;
+  hatter) T=Hatter-Naranja ;;
+  grafito) T=Hatter-Grafito ;;
+  cobre) T=Hatter-Cobre ;;
+  whitesur) T=WhiteSur-oscuro ;;
+  *) T=$1 ;;
+esac
+xfconf-query -c xsettings -p /Net/IconThemeName -s "$T"
+gsettings set org.gnome.desktop.interface icon-theme "$T" 2>/dev/null
+sed -i "s|^\(  icon-theme: \)\".*\";|\1\"$T\";|" ~/.config/rofi/launcher.rasi
+echo "Iconos: $T  (volver: iconos papirus)"

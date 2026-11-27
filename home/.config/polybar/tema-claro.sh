@@ -1,0 +1,9 @@
+# Colores de la barra sobre fondo CLARO (iconos negros). Lo aplica tinte.sh cuando /tmp/barra-tema = claro
+MODO=claro
+FG="#1d1d1f"
+OFF="#a1a1a6"
+DIMC="#5e5e63"
+WS_OCC="#6e6e73"
+WS_EMPTY="#c7c7cc"
+DIM="#bcbcc1"
+ACCENT="#faac49"

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Selector de escritorios
+Comment=Mantener 3 dedos en el touchpad abre el selector de escritorios
+Exec=python3 @HOME@/.config/escritorio/selector_escritorios.py
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

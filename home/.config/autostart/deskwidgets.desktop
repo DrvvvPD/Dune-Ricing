@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Widgets de escritorio
+Comment=Calendario, tiempo, musica, temporizador y notas en el escritorio
+Exec=@HOME@/.config/escritorio/widgets.py
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Delay=2
+Hidden=false

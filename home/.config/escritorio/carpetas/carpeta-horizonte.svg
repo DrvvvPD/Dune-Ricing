@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Carpeta "horizonte" (K4): tono de la franja del horizonte del fondo, junto a la luna -->
+  <defs>
+    <linearGradient id="frente" x1="0" y1="150" x2="0" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5a423"/>
+      <stop offset="1" stop-color="#ec7a06"/>
+    </linearGradient>
+  </defs>
+  <!-- trasera + pestana -->
+  <rect x="52" y="96" width="170" height="80" rx="22" fill="#d26408"/>
+  <rect x="52" y="122" width="408" height="300" rx="26" fill="#d26408"/>
+  <!-- frente -->
+  <rect x="52" y="152" width="408" height="280" rx="26" fill="url(#frente)" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
+</svg>

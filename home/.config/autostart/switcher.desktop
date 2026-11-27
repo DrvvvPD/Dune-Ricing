@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Switcher
+Exec=@HOME@/.config/polybar/switcher.py --daemon
+X-GNOME-Autostart-enabled=true

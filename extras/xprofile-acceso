@@ -1,0 +1,8 @@
+# Pantalla de acceso Dune dentro de la sesion (tapa el escritorio hasta poner la contraseña).
+# Si no dejara entrar: Ctrl+Alt+F3, entrar en la consola, `pkill -f acceso.py`, Ctrl+Alt+F7.
+# Va lo primero: el resto de la sesion no arranca hasta que la ventana esta en pantalla (como mucho 4 s).
+if [ -f "$HOME/.config/escritorio/acceso/acceso.py" ]; then
+    rm -f "/tmp/acceso-listo-$(id -u)"
+    (python3 "$HOME/.config/escritorio/acceso/acceso.py" >/tmp/acceso.log 2>&1 &)
+    for _i in $(seq 40); do [ -e "/tmp/acceso-listo-$(id -u)" ] && break; sleep 0.1; done
+fi

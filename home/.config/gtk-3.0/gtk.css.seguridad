@@ -1,0 +1,76 @@
+/* Píldora de cristal */
+#XfcePanelWindow,
+.xfce4-panel.background {
+  background-color: rgba(18, 18, 24, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+}
+
+/* Todos los botones del panel */
+.xfce4-panel button,
+#sn-button,
+#pulseaudio-button,
+#xfce4-power-manager-plugin,
+#xfce4-notification-plugin,
+#xfce4-xapp-status-plugin-button,
+#indicator-button,
+#showdesktop-button,
+#clock-button {
+  background-color: rgba(255, 255, 255, 0.07);
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  border-radius: 14px;
+  margin: 4px 2px;
+  padding: 2px 8px;
+  color: #e6e6e6;
+  transition: all 300ms ease;
+}
+
+.xfce4-panel button:hover,
+#sn-button:hover,
+#pulseaudio-button:hover,
+#clock-button:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.xfce4-panel button:active,
+.xfce4-panel button:checked {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+#clock-button {
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  padding: 2px 14px;
+}
+
+.xfce4-panel button image {
+  -gtk-icon-transform: scale(0.92);
+  transition: all 300ms ease;
+}
+.xfce4-panel button:hover image {
+  -gtk-icon-transform: scale(1.1);
+}
+
+/* Volumen, batería y escritorio: botones más compactos */
+#pulseaudio-button,
+#xfce4-power-manager-plugin,
+#showdesktop-button {
+  border-radius: 10px;
+  margin: 8px 3px;
+  padding: 0 8px;
+  min-width: 0;
+  min-height: 0;
+}
+
+#pulseaudio-button image,
+#xfce4-power-manager-plugin image,
+#showdesktop-button image {
+  -gtk-icon-transform: scale(0.78);
+}
+
+#pulseaudio-button:hover image,
+#xfce4-power-manager-plugin:hover image,
+#showdesktop-button:hover image {
+  -gtk-icon-transform: scale(0.9);
+}

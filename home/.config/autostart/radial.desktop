@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Menu radial del escritorio
+Comment=Clic derecho sobre el fondo: menu radial Astrolabio
+Exec=@HOME@/.config/escritorio/radial-siempre.sh
+X-GNOME-Autostart-enabled=true

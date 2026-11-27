@@ -1,0 +1,126 @@
+configuration {
+  modi: "combi,carpetas:@HOME@/.config/rofi/carpetas.py";
+  combi-modi: "drun,window,carpetas";
+  combi-display-format: "{text}";
+  display-combi: "›";
+  display-drun: "›";
+  display-window: "›";
+  display-carpetas: "›";
+  show-icons: true;
+  icon-theme: "WhiteSur-oscuro";
+  drun-use-desktop-cache: true;
+  drun-reload-desktop-cache: true;    // usa la cache (rapido) y la refresca al abrir: las apps nuevas salen solas
+  matching: "normal";
+  click-to-exit: true;
+}
+
+* {
+  font: "Overpass 17.25";
+  oro: #faac49;
+  oro-vivo: #ffcc73;
+  crema: #fcf2d9;
+  arena: #cbb89c;
+  background-color: transparent;
+  text-color: @crema;
+}
+
+/* cristal como el calendario (negro 45 %, borde blanco tenue, linea de luz arriba) + borde dorado */
+window {
+  location: north;
+  anchor: north;
+  y-offset: 40px;
+  width: 736px;
+  background-color: #00000073;
+  border: 1px;
+  border-color: #faac494d;   /* dorado 30 %, igual que el borde del calendario */
+  border-radius: 16px;   /* = corner-radius de picom */
+  padding: 0 16px 16px 16px;
+}
+
+/* linea de luz superior que se apaga hacia los lados (como draw_glass del calendario) */
+luz {
+  expand: false;
+  padding: 0.5px;
+  margin: 0 0 13px 0;
+  background-image: linear-gradient(to right, #ffffff00, #ffffff29, #ffffff00);
+}
+
+mainbox { children: [ luz, inputbar, linea, listview ]; spacing: 0; }   /* (cabecera ENCONTRAR + contador quitados a peticion) */
+
+/* ENCONTRAR (Dune Rise, dorado) ........ 7 RESULTADOS */
+cabecera {
+  orientation: horizontal;
+  children: [ textbox-titulo, hueco, num-filtered-rows, textbox-resultados ];
+  vertical-align: 0.5;
+  padding: 6px 12px 12px 12px;
+  spacing: 0;
+}
+textbox-titulo {
+  content: "E N C O N T R A R";   /* espacios finos: con letter_spacing rofi mide mal y parte la palabra */
+  font: "Dune Rise 14";
+  text-color: @oro;
+  expand: false;
+  vertical-align: 0.5;
+}
+hueco { expand: true; }
+num-filtered-rows { font: "Overpass Bold 11"; text-color: @crema; expand: false; vertical-align: 0.5; padding: 0 6px 0 0; }
+textbox-resultados {
+  content: "R E S U L T A D O S";
+  font: "Overpass Bold 11";
+  text-color: @arena;
+  expand: false;
+  vertical-align: 0.5;
+}
+
+/* lineas de horizonte doradas (1 px) */
+horizonte {
+  expand: false;
+  padding: 0.5px;
+  margin: 0 8px;
+  background-image: linear-gradient(to right, #faac4900, #faac49bf, #faac4900);
+}
+linea {
+  expand: false;
+  padding: 0.5px;
+  margin: 0 0 12px 0;
+  background-image: linear-gradient(to right, #faac498c, #faac4900);
+}
+
+inputbar {
+  padding: 16px 16px 14px 16px;
+  spacing: 14px;
+  children: [ prompt, entry ];
+}
+prompt { text-color: @oro; font: "Overpass 22"; vertical-align: 0.5; }
+entry {
+  font: "Overpass Medium 21";
+  placeholder: "Buscar aplicaciones, ventanas y carpetas…";
+  placeholder-color: #cbb89c99;
+  cursor-color: @oro;
+  vertical-align: 0.5;
+}
+
+listview {
+  lines: 7;
+  columns: 1;
+  fixed-height: false;
+  dynamic: true;
+  scrollbar: false;
+  spacing: 3px;
+}
+
+element {
+  padding: 9px 14px;
+  border-radius: 12px;
+  spacing: 16px;
+  children: [ element-icon, element-text ];
+}
+element normal.normal, element alternate.normal { background-color: transparent; text-color: @crema; }
+element selected.normal {
+  background-image: linear-gradient(to right, #ff99334d, #ff993324, #ff993308);
+  border: 0 0 0 3px;
+  border-color: @oro;
+  text-color: @oro-vivo;
+}
+element-icon { size: 35px; vertical-align: 0.5; background-color: transparent; }
+element-text { vertical-align: 0.5; background-color: transparent; text-color: inherit; }

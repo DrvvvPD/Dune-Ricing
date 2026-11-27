@@ -1,0 +1,51 @@
+/* Firefox de ESTE PC: barra de direcciones y menus contextuales en oro Dune (como los menus GTK).
+   Fuente: ~/.config/firefox-oro/userChrome.css (se copia a <perfil>/chrome/). Solo local: Sync no lo copia. */
+
+/* ---------- barra de direcciones (Firefox 159: .urlbar / .urlbar-background y sus variables) ---------- */
+.urlbar, #urlbar, #searchbar {   /* solo aqui: --focus-outline-color en :root tambien pintaba la pestaña activa */
+  --toolbar-field-border-color: rgba(250,172,73,.30) !important;
+  --toolbar-field-border-color-focus: #faac49 !important;
+  --toolbar-field-focus-border-color: #faac49 !important;
+  --focus-outline-color: #faac49 !important;
+  --urlbarView-highlight-background: rgba(250,172,73,.16) !important;
+  --urlbarView-highlight-color: #faac49 !important;
+  caret-color: #ffc76b !important;
+}
+/* brillo dorado alrededor al escribir (sin la lista abierta: ahi Firefox pone su propia sombra) */
+.urlbar[focused]:not([popover-open]) > .urlbar-background {
+  box-shadow: 0 0 10px rgba(250,172,73,.35), 0 0 22px rgba(250,172,73,.15) !important;
+}
+/* resultado elegido en la lista desplegable */
+.urlbarView-row[selected] > .urlbarView-row-inner { background-color: rgba(250,172,73,.16) !important; }
+.urlbarView-row[selected] :is(.urlbarView-title, .urlbarView-action, .urlbarView-url) { color: #faac49 !important; }
+/* estrella de marcador y texto seleccionado en la barra */
+#star-button[starred] { fill: #faac49 !important; }
+.urlbar-input::selection, #urlbar-input::selection { background-color: rgba(250,172,73,.38) !important; color: #fff !important; }
+
+/* ---------- menus contextuales: cristal + borde oro (Firefox 159: variables de popup.css / menu.css) ---------- */
+menupopup:not(.in-menulist, [type="arrow"]) {
+  --panel-background-color: rgba(0,0,0,.50) !important;
+  --panel-text-color: #fbfbfe !important;
+  --panel-border-color: rgba(250,172,73,.30) !important;
+  --panel-border-radius: 16px !important;
+  --panel-box-shadow: none !important;          /* la sombra la pone picom, como en los menus GTK */
+  --panel-box-shadow-margin: 0px !important;    /* ventana = menu (si no, picom difumina un rectangulo) */
+  --panel-separator-color: rgba(250,172,73,.14) !important;
+  --menuitem-border-radius: 9px !important;
+  --panel-padding: 6px !important;
+}
+menupopup:not(.in-menulist, [type="arrow"])::part(content) {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+menupopup:not(.in-menulist, [type="arrow"]) :is(menuitem, menu) {
+  border-radius: 9px !important;
+}
+menupopup:not(.in-menulist, [type="arrow"]) :is(menuitem, menu)[_moz-menuactive]:not([disabled]) {
+  background-color: rgba(250,172,73,.16) !important;
+  color: #faac49 !important;
+}
+menupopup:not(.in-menulist, [type="arrow"]) menuseparator::before {
+  border-top-color: rgba(250,172,73,.14) !important;
+}
+/* fila de iconos (atras / adelante / recargar / marcador) del menu de la pagina */
+#context-navigation > menuitem[_moz-menuactive]:not([disabled]) { fill: #faac49 !important; }

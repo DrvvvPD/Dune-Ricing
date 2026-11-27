@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cronómetro
+Comment=Cronómetro con vueltas (desplegable de la barra)
+Exec=sh -c "python3 @HOME@/.config/polybar/cronolib.py vista crono; @HOME@/.config/polybar/menu.sh crono"
+Icon=alarm-symbolic
+Keywords=cronometro;stopwatch;vueltas;tiempo;
+Categories=Utility;

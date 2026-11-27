@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Menu de apagado (Alt+F4)
+Exec=sh -c 'exec python3 @HOME@/.config/escritorio/apagado.py --daemon >> "$HOME/.cache/apagado.log" 2>&1'
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

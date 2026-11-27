@@ -1,0 +1,4 @@
+#!/bin/sh
+# Terminal predeterminada (duneterm). Convenio Debian: x-terminal-emulator -e orden [args...]
+if [ "$1" = "-e" ]; then shift; exec @HOME@/.local/bin/duneterm -x "$@"; fi
+exec @HOME@/.local/bin/duneterm "$@"

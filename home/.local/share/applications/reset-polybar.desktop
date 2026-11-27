@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Reset PolyBar
+Comment=Reinicia la barra superior (polybar) si deja de responder
+Exec=@HOME@/.config/polybar/reset-polybar.sh
+Icon=view-refresh
+Terminal=false
+Categories=Utility;

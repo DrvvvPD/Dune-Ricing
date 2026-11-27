@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Temporizador
+Comment=Temporizadores con aviso (desplegable de la barra)
+Exec=sh -c "python3 @HOME@/.config/polybar/cronolib.py vista nuevo; @HOME@/.config/polybar/menu.sh crono"
+Icon=alarm-symbolic
+Keywords=temporizador;timer;alarma;cuenta atras;
+Categories=Utility;

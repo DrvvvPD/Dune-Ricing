@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+GenericName=Terminal
+Comment=Terminal con el cristal de los widgets
+Exec=@HOME@/.local/bin/duneterm
+Icon=duneterm
+Terminal=false
+StartupWMClass=duneterm
+Categories=System;TerminalEmulator;
+Keywords=terminal;shell;consola;

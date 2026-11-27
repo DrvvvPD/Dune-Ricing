@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Reglas de ventanas
+Comment=Firefox se abre en el escritorio 1, la terminal en el actual
+Exec=@HOME@/.local/bin/reglas-ventanas.py
+X-GNOME-Autostart-enabled=true
+Hidden=false

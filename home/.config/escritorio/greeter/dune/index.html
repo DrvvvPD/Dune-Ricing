@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dune</title>
+<!-- Tema web-greeter "Dune": pantalla de inicio y de bloqueo a juego con el escritorio.
+     Fuente en ~/.config/escritorio/greeter/dune; instalado en /usr/share/web-greeter/themes/dune.
+     datos/tiempo.js lo escribe widgets.py (sesion del usuario) cada vez que llega el tiempo. -->
+<style>
+@font-face { font-family: "Cormorant"; src: url("fonts/CormorantGaramond-Italic.ttf"); font-style: italic; font-weight: 300 700; }
+@font-face { font-family: "Overpass"; src: url("fonts/overpass-regular.otf"); font-weight: 400; }
+@font-face { font-family: "Overpass"; src: url("fonts/overpass-semibold.otf"); font-weight: 600; }
+@font-face { font-family: "Overpass"; src: url("fonts/overpass-bold.otf"); font-weight: 700; }
+@font-face { font-family: "Overpass"; src: url("fonts/overpass-light.otf"); font-weight: 300; }
+
+:root {
+  --crema: #fef4e2;
+  --arena: #f3cfa2;
+  --arena-sec: rgba(243, 207, 162, 0.62);
+  --naranja: #f08a4b;
+}
+/* Ligero: nada de filter / mix-blend-mode / blur en vivo. La noche (oscurecido, desenfoque, luna y
+   vineta) va horneada en fondo-noche.jpg y figura-noche.png (../hornear.py) y solo se anima opacity
+   y transform, que la GPU compone sin repintar. El cuadro de dia es el fondo del escritorio exacto. */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { cursor: default; }
+#escena {
+  position: absolute; left: 50%; top: 50%;
+  width: 2160px; height: 1440px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  font-family: "Overpass", sans-serif;
+}
+.capa { position: absolute; left: 0; top: 0; }
+#fondo { width: 2160px; height: 1440px; }
+#fondoN { width: 2160px; height: 1440px; }
+#figura { left: 975px; top: 365px; }
+#figuraN { left: 963px; top: 353px; }                  /* figura-noche.png lleva 12 px de margen */
+.nocturna { opacity: 0; will-change: opacity; transition: opacity 1.4s ease; }
+.noche .nocturna { opacity: 1; }
+.diurna { will-change: opacity; transition: opacity 1.4s ease; }   /* la figura de dia asomaria por el borde desenfocado */
+.noche .diurna { opacity: 0; }
+
+/* hora del cartel: los mismos digitos y resplandor que en el escritorio; la figura va delante */
+#hora img { position: absolute; }
+#hora { will-change: opacity, transform; transition: opacity 0.8s ease, transform 0.8s ease; }
+
+/* ojos de especia (solo opacity/transform: capas propias, sin repintar la escena) */
+.ojo { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+       background: radial-gradient(circle, rgba(170, 255, 247, 0.85) 0%, rgba(75, 168, 255, 0.35) 40%, transparent 70%);
+       animation: latido 5.5s ease-in-out infinite; will-change: opacity, transform; }
+#destello { position: absolute; left: 1078px; top: 461px; width: 760px; height: 3px; margin: -1.5px 0 0 -380px;
+            background: radial-gradient(ellipse at center, rgba(190, 255, 250, 0.55), rgba(75, 168, 255, 0.12) 45%, transparent 70%);
+            animation: latido 5.5s ease-in-out infinite; will-change: opacity; }
+@keyframes latido { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
+.error .ojo, .error #destello { animation: fogonazo 0.9s ease-out; }
+@keyframes fogonazo { 0% { opacity: 0.4; transform: scale(1); } 12% { opacity: 1; transform: scale(2.2); } 100% { opacity: 0.4; transform: scale(1); } }
+
+#fecha { position: absolute; left: 0; width: 2156px; top: 588px; text-align: center;
+         font-weight: 600; font-size: 19px; letter-spacing: 9px; color: var(--naranja);
+         opacity: 0; transition: opacity 1.2s ease 0.6s; text-shadow: 0 0 18px rgba(240, 138, 75, 0.35); }
+.noche #fecha { opacity: 0.95; }
+
+/* acceso */
+#acceso { position: absolute; left: 870px; width: 420px; top: 830px; text-align: center;
+          opacity: 0; transform: translateY(8px); transition: opacity 1.2s ease 0.9s, transform 1.2s ease 0.9s; }
+.noche #acceso { opacity: 1; transform: none; }
+#usuario { font-weight: 600; font-size: 14px; letter-spacing: 8px; color: var(--arena-sec); padding-left: 8px; }
+#linea { position: relative; height: 2px; margin: 40px auto 0; width: 420px;
+         background: linear-gradient(90deg, transparent, rgba(243, 207, 162, 0.75) 22%, rgba(254, 244, 226, 0.95) 50%, rgba(243, 207, 162, 0.75) 78%, transparent); }
+#puntos { position: absolute; left: 0; right: 0; bottom: 18px; height: 12px; display: flex; justify-content: center; gap: 14px; }
+.punto { width: 9px; height: 9px; border-radius: 50%; background: var(--crema);
+         box-shadow: 0 0 10px rgba(243, 207, 162, 0.75), 0 0 2px rgba(255, 255, 255, 0.9);
+         animation: nace 0.22s ease-out; transition: opacity 0.25s ease, transform 0.25s ease; }
+.punto.fuera { opacity: 0; transform: scale(0.3); }
+.temblor #puntos { animation: temblor 0.5s ease; }
+.error .punto { opacity: 0; transform: translateY(6px) scale(0.6); transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s; }
+@keyframes nace { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes temblor { 0%, 100% { transform: none; } 20% { transform: translateX(-9px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(3px); } }
+#aviso { margin-top: 18px; min-height: 22px; font-family: "Cormorant"; font-style: italic; font-weight: 500; font-size: 22px;
+         color: var(--arena); opacity: 0; transition: opacity 0.6s ease; }
+#aviso.ver { opacity: 0.85; }
+#entrada { position: absolute; opacity: 0; pointer-events: none; left: -9999px; }
+
+/* informacion discreta */
+#bateria { position: absolute; right: 64px; top: 56px; text-align: right; opacity: 0; transition: opacity 1.2s ease 1.2s;
+           font-weight: 600; font-size: 13px; letter-spacing: 4.5px; color: var(--arena-sec); }
+#bateria b { font-weight: 700; color: var(--crema); letter-spacing: 3px; }
+.noche #bateria.hay { opacity: 1; }
+#tiempo { position: absolute; left: 0; width: 2160px; bottom: 74px; text-align: center;
+          font-weight: 600; font-size: 14px; letter-spacing: 6px; color: var(--arena-sec);
+          opacity: 0; transition: opacity 1.2s ease 1.2s; }
+#tiempo b { font-weight: 700; color: var(--crema); letter-spacing: 3px; font-size: 16px; }
+.noche #tiempo.hay { opacity: 1; }
+
+/* banda de arena: solo cubre por donde vuela la hora (no un lienzo de pantalla completa) */
+#lienzo { pointer-events: none; left: 380px; top: 300px; }
+
+/* salida: todo vuelve al fondo del escritorio y el cuadro final es identico a lo que pinta xfdesktop */
+.saliendo .nocturna, .saliendo .diurna { transition: opacity 1.1s ease; }
+.saliendo #hora { opacity: 0; transform: translateX(60px); }
+.saliendo #fecha, .saliendo #bateria, .saliendo #acceso, .saliendo #tiempo { opacity: 0 !important; transition: opacity 0.7s ease; }
+.saliendo .ojo, .saliendo #destello { opacity: 0; animation: none; transition: opacity 0.8s; }
+</style>
+</head>
+<body>
+<div id="escena">
+  <img id="fondo" class="capa" src="img/fondo.jpg" alt="" decoding="sync">
+  <img id="fondoN" class="capa nocturna" src="img/fondo-noche.jpg" alt="">
+  <div id="hora" class="capa"></div>
+  <img id="figura" class="capa diurna" src="img/figura.png" alt="">
+  <img id="figuraN" class="capa nocturna" src="img/figura-noche.png" alt="">
+  <div class="ojo" style="left:1063px; top:461px"></div>
+  <div class="ojo" style="left:1093px; top:461px"></div>
+  <div id="destello"></div>
+  <div id="fecha"></div>
+  <div id="bateria">BATERÍA &nbsp;<b id="nivel"></b></div>
+  <div id="tiempo"></div>
+  <div id="acceso">
+    <div id="usuario"></div>
+    <div id="linea"><div id="puntos"></div></div>
+    <div id="aviso"></div>
+  </div>
+  <canvas id="lienzo" class="capa" width="1780" height="300"></canvas>
+</div>
+<input id="entrada" type="password" autocomplete="off">
+<script src="datos/tiempo.js"></script>
+<script>
+"use strict";
+// ---------------------------------------------------------------- escena a pantalla (disenada a 2160x1440)
+const escena = document.getElementById("escena");
+function encajar() {
+  const k = Math.min(innerWidth / 2160, innerHeight / 1440);
+  escena.style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+addEventListener("resize", encajar); encajar();
+
+// ---------------------------------------------------------------- hora del cartel + fecha
+const MET = { alto: 106, pad: 80, hueco: 212, ojos: [1078, 461],
+  ancho: { "0": 84.8, "1": 84.8, "2": 84.8, "3": 84.8, "4": 84.8, "5": 84.8, "6": 84.8, "7": 84.8, "8": 84.8, "9": 84.8, ":": 10.6 } };
+const capaHora = document.getElementById("hora");
+const DIGITOS = {};                                  // decodificados una vez: el cambio de minuto no carga nada
+for (const c of "0123456789:") { const im = new Image(); im.src = "img/d" + (c === ":" ? "dp" : c) + ".png"; DIGITOS[c] = im; }
+let horaPintada = "";
+function pintarHora() {
+  const d = new Date();
+  const txt = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  if (txt === horaPintada) return;
+  horaPintada = txt;
+  let total = 0;
+  [...txt].forEach((c, i) => { total += MET.ancho[c] + (i ? MET.hueco : 0); });
+  let x = MET.ojos[0] - total / 2;
+  const y = MET.ojos[1] - MET.alto / 2;
+  capaHora.innerHTML = "";
+  [...txt].forEach((c, i) => {
+    if (i) x += MET.hueco;
+    const im = DIGITOS[c].cloneNode();
+    im.style.left = (x - MET.pad) + "px";
+    im.style.top = (y - MET.pad) + "px";
+    capaHora.appendChild(im);
+    x += MET.ancho[c];
+  });
+  const f = d.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+  document.getElementById("fecha").textContent = f.replace(",", " ·").toUpperCase();
+  pintarTiempo();
+}
+pintarHora(); setInterval(pintarHora, 1000);
+
+// ---------------------------------------------------------------- tiempo (ultimo dato guardado por la sesion)
+function pintarTiempo() {
+  const el = document.getElementById("tiempo");
+  const T = window.TIEMPO;
+  if (!T || !Array.isArray(T.horas)) { el.classList.remove("hay"); return; }
+  const d = new Date();
+  const p = n => String(n).padStart(2, "0");
+  const clave = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}`;
+  const h = T.horas.find(x => x[0] === clave);       // solo si hay prevision para esta hora
+  if (!h) { el.classList.remove("hay"); return; }
+  el.innerHTML = `<b>${h[1]}°</b> &nbsp;${String(h[2] || "").toUpperCase()} &nbsp;·&nbsp; ${String(T.ciudad || "").toUpperCase()}`;
+  el.classList.add("hay");
+}
+
+// ---------------------------------------------------------------- bateria (web-greeter: [features.battery] enabled)
+function pintarBateria() {
+  const el = document.getElementById("bateria");
+  const L = window.lightdm;
+  const b = L && L.can_access_battery ? L.battery_data : null;
+  if (!b || !(b.level >= 0)) { el.classList.remove("hay"); return; }
+  document.getElementById("nivel").textContent = `${Math.round(b.level)} %${b.ac_status ? " ·  CARGANDO" : ""}`;
+  el.classList.add("hay");
+}
+
+// ---------------------------------------------------------------- arena (solo al desbloquear)
+// Antes: putImageData de 2160x1440 (12 MB) por cuadro. Ahora: lienzo-banda de 1780x300 y los granos
+// agrupados en NIV niveles de opacidad -> NIV llamadas fill() por cuadro, todo en la GPU.
+const lienzo = document.getElementById("lienzo");
+const cx = lienzo.getContext("2d", { alpha: true, desynchronized: true });
+const OX = 380, OY = 300, LW = lienzo.width, LH = lienzo.height;   // posicion de la banda en la escena
+const NIV = 8;
+cx.fillStyle = "rgb(251, 233, 205)";
+let granos = [];
+const ahora = () => performance.now() / 1000;
+const cubos = Array.from({ length: NIV }, () => []);
+function cuadro() {
+  const t = ahora();
+  granos = granos.filter(g => t - g.t0 < g.vida);
+  cx.clearRect(0, 0, LW, LH);
+  if (!granos.length) return;                        // ultimo cuadro: banda vacia
+  for (const c of cubos) c.length = 0;
+  for (const g of granos) {
+    const s = t - g.t0;
+    if (s < 0) continue;
+    const x = g.x + g.vx * s + 0.5 * g.ax * s * s - OX;
+    const y = g.y + g.vy * s + g.amp * Math.sin(g.fase + 2.6 * s) - 8 * s * s - OY;
+    if (x < 0 || y < 0 || x >= LW || y >= LH) continue;
+    const a = g.a * Math.pow(1 - s / g.vida, 1.3);
+    const n = Math.min(NIV - 1, (a * NIV) | 0);
+    cubos[n].push(x | 0, y | 0);
+  }
+  for (let n = 0; n < NIV; n++) {
+    const c = cubos[n];
+    if (!c.length) continue;
+    cx.globalAlpha = (n + 0.5) / NIV;
+    cx.beginPath();
+    for (let i = 0; i < c.length; i += 2) cx.rect(c[i], c[i + 1], 1.4, 1.4);
+    cx.fill();
+  }
+  requestAnimationFrame(cuadro);
+}
+
+// ---------------------------------------------------------------- contraseña: puntos
+const entrada = document.getElementById("entrada");
+const capaPuntos = document.getElementById("puntos");
+function tecla() {
+  const n = entrada.value.length;
+  const vivos = [...capaPuntos.children].filter(p => !p.classList.contains("fuera"));
+  for (let i = vivos.length; i < Math.min(n, 18); i++) {
+    const p = document.createElement("div"); p.className = "punto"; capaPuntos.appendChild(p);
+  }
+  for (let i = vivos.length - 1; i >= n; i--) {
+    const p = vivos[i]; p.classList.add("fuera"); setTimeout(() => p.remove(), 260);
+  }
+}
+entrada.addEventListener("input", tecla);
+
+// ---------------------------------------------------------------- LightDM
+let usuario = null;          // nombre de usuario para autenticar
+let enviada = null;          // contraseña escrita antes de que llegue la peticion
+let esperandoPrompt = false;
+let ocupado = false;
+let dentro = false;
+
+function empezar() {
+  esperandoPrompt = false;
+  window.lightdm.authenticate(usuario);
+}
+function alPrompt(texto, tipo) {
+  esperandoPrompt = true;
+  if (enviada !== null) { const pw = enviada; enviada = null; esperandoPrompt = false; window.lightdm.respond(pw); }
+}
+function alMensaje(texto, tipo) {
+  if (texto && tipo === 1) mostrarAviso(texto);      // errores del sistema (p. ej. cuenta bloqueada)
+}
+function alTerminar() {
+  ocupado = false;
+  if (window.lightdm.is_authenticated) entrar();
+  else fallo();
+}
+function enviar(pw) {
+  ocupado = true;
+  if (esperandoPrompt) { esperandoPrompt = false; window.lightdm.respond(pw); }
+  else { enviada = pw; if (!window.lightdm.in_authentication) empezar(); }
+}
+function mostrarAviso(t) {
+  const av = document.getElementById("aviso");
+  av.textContent = t; av.classList.add("ver");
+  clearTimeout(mostrarAviso.t);
+  mostrarAviso.t = setTimeout(() => av.classList.remove("ver"), 2200);
+}
+function fallo() {
+  escena.classList.remove("error", "temblor"); void escena.offsetWidth;
+  escena.classList.add("error", "temblor");
+  entrada.value = "";
+  setTimeout(() => { capaPuntos.innerHTML = ""; }, 700);
+  mostrarAviso("El miedo mata la mente.");
+  setTimeout(() => escena.classList.remove("error", "temblor"), 950);
+  setTimeout(empezar, 300);                          // nueva peticion de contraseña
+}
+function entrar() {
+  dentro = true;
+  const t = ahora();
+  // la hora se deshace en arena hacia la derecha. Todo acaba antes de SALIDA: el ultimo cuadro del
+  // greeter es el fondo del escritorio limpio, el mismo que deja pintado la ventana raiz (feh) y luego
+  // xfdesktop, asi que no hay pantallazo negro entre el desbloqueo y el escritorio.
+  for (let k = 0; k < 2600; k++) {
+    granos.push({ x: 480 + Math.random() * 1200, y: 420 + Math.random() * 85, a: 0.5 + 0.4 * Math.random(),
+                  t0: t + Math.random() * 0.55, vx: 90 + 150 * Math.random(), ax: 80 + 130 * Math.random(),
+                  vy: -40 + 40 * Math.random(), amp: 3 + 8 * Math.random(), fase: Math.random() * 6.28, vida: 0.65 + 0.35 * Math.random() });
+  }
+  requestAnimationFrame(cuadro);
+  escena.classList.add("saliendo");
+  setTimeout(() => escena.classList.remove("noche"), 250);     // noche -> dia: acaba a 1,35 s
+  const L = window.lightdm;
+  const sesion = L.default_session || (L.sessions && L.sessions[0] && L.sessions[0].key) || "xfce";
+  const SALIDA = 1600;                                         // arena acaba a <= 1,5 s
+  setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => L.start_session(sesion))), SALIDA);
+}
+
+addEventListener("keydown", e => {
+  if (dentro) return;
+  if (document.activeElement !== entrada) entrada.focus();
+  if (e.key === "Enter") { e.preventDefault(); if (!ocupado && entrada.value) enviar(entrada.value); }
+  if (e.key === "Escape") { entrada.value = ""; tecla(); }
+});
+addEventListener("mousedown", () => setTimeout(() => entrada.focus(), 0));
+
+function iniciar() {
+  const L = window.lightdm;
+  const us = L.users || [];
+  const u = (L.select_user_hint && us.find(x => x.username === L.select_user_hint)) || us[0];
+  usuario = u ? u.username : null;
+  document.getElementById("usuario").textContent = ((u && (u.display_name || u.username)) || "").toUpperCase();
+  L.show_prompt.connect(alPrompt);
+  L.show_message.connect(alMensaje);
+  L.authentication_complete.connect(alTerminar);
+  if (L.battery_update) L.battery_update.connect(pintarBateria);
+  pintarBateria();
+  empezar();
+  requestAnimationFrame(() => { escena.classList.add("noche"); entrada.focus(); });   // la sala se apaga
+}
+if (window.lightdm && window.lightdm.users) iniciar();
+else window.addEventListener("GreeterReady", iniciar);
+</script>
+</body>
+</html>

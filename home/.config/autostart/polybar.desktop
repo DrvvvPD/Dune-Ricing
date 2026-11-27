@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Polybar
+Exec=@HOME@/.config/polybar/start-session.sh
+X-GNOME-Autostart-enabled=true

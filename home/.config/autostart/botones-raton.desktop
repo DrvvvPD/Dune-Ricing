@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Botones del raton
+Comment=G305: laterales copian/pegan (Ctrl+Shift en terminales), boton DPI abre el selector de escritorios
+Exec=sh -c 'sleep 4; exec python3 @HOME@/.config/escritorio/botones_raton.py >> @HOME@/.cache/botones-raton.log 2>&1'
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

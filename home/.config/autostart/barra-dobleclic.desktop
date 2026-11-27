@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Doble clic en la barra
+Comment=Doble clic en una zona vacia de la barra de arriba ordena las ventanas
+Exec=python3 @HOME@/.config/escritorio/barra_dobleclic.py
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

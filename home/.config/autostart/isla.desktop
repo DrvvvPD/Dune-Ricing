@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Isla (notificaciones)
+Exec=sh -c 'sleep 3; exec python3 -X faulthandler @HOME@/.config/escritorio/isla.py >> @HOME@/.cache/isla.log 2>&1'
+X-GNOME-Autostart-enabled=true

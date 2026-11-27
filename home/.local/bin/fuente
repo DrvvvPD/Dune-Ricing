@@ -1,0 +1,16 @@
+#!/bin/bash
+# Uso: fuente inter|sf|overpass|geist|plex|ubuntu|noto [tamaño]
+T=${2:-13}
+case "$1" in
+  inter)  F="Inter";         B="Inter SemiBold" ;;
+  geist)  F="Geist";         B="Geist SemiBold" ;;
+  plex)   F="IBM Plex Sans"; B="IBM Plex Sans SemiBold" ;;
+  ubuntu) F="Ubuntu";        B="Ubuntu Medium"; T=${2:-14} ;;
+  sf)     F="SF Pro Display"; B="SF Pro Display Semibold" ;;
+  overpass) F="Overpass";    B="Overpass SemiBold" ;;
+  noto)   F="Noto Sans";     B="Noto Sans SemiBold" ;;
+  *) echo "Uso: fuente inter|sf|overpass|geist|plex|ubuntu|noto [tamaño]"; exit 1 ;;
+esac
+xfconf-query -c xsettings -p /Gtk/FontName -s "$F $T"
+xfconf-query -c xfwm4 -p /general/title_font -s "$B $((T-1))"
+echo "Fuente del sistema: $F $T (títulos: $B $((T-1)))"

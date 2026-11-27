@@ -1,0 +1,12 @@
+configuration {
+  modes: "combi,drun,folders:@HOME@/.config/rofi/folders.sh";
+  combi-modes: "drun,folders";
+  combi-display-format: "{text}";
+  show-icons: true;
+  drun-display-format: "{name}";
+  kb-cancel: "Escape,Super_L";
+  sorting-method: "fzf";
+  sort: false;
+}
+
+@theme "~/.config/rofi/launcher.rasi"
