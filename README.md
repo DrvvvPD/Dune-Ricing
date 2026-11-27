@@ -8,6 +8,46 @@ Ricing completo para **Linux Mint XFCE** (22.x, X11) inspirado en Dune: negro, a
 - **duneterm**: terminal propia (GTK + VTE).
 - picom v12 (desenfoque, esquinas, sombras), rofi como buscador, Cairo-Dock, tema GTK **Orchis-Oro-Dark**, iconos **WhiteSur-oscuro**, cursor macOS.
 
+![Escritorio](capturas/01-escritorio.jpg)
+
+## Capturas
+
+> Hechas en una instalación limpia con `install.sh` (usuaria de ejemplo en Sevilla, datos inventados).
+
+### Barra y desplegables
+
+| Wi-Fi | Bluetooth |
+|---|---|
+| ![Wi-Fi](capturas/02-wifi.jpg) | ![Bluetooth](capturas/03-bluetooth.jpg) |
+| **Volumen por aplicación** | **Batería, brillo y apagado** |
+| ![Volumen](capturas/04-volumen.jpg) | ![Batería](capturas/05-bateria.jpg) |
+| **Isla de avisos** | **Historial de avisos** |
+| ![Isla](capturas/07-isla.jpg) | ![Avisos](capturas/08-avisos.jpg) |
+| **Cronómetro y temporizadores** | **Buscador (rofi)** |
+| ![Cronómetro](capturas/09-cronometro.jpg) | ![Buscador](capturas/10-buscador.jpg) |
+
+**Calendario y agenda** (clic en la fecha)
+
+![Calendario](capturas/06-calendario.jpg)
+
+### Escritorio
+
+| Menú radial (clic derecho) | Apagado (Alt+F4 en el escritorio) |
+|---|---|
+| ![Radial](capturas/11-radial.jpg) | ![Apagado](capturas/12-apagado.jpg) |
+| **Tiempo** | **La noche: luna, sol y planetas** |
+| ![Tiempo](capturas/17-tiempo.jpg) | ![Luna](capturas/18-luna.jpg) |
+| **Notas y horario** | **Portapapeles** |
+| ![Notas](capturas/19-notas.jpg) | ![Portapapeles](capturas/20-portapapeles.jpg) |
+
+### Ventanas
+
+| duneterm | Archivos |
+|---|---|
+| ![Terminal](capturas/13-terminal.jpg) | ![Archivos](capturas/14-archivos.jpg) |
+| **Alt+Tab** | **Selector de escritorios** |
+| ![Alt+Tab](capturas/15-ventanas.jpg) | ![Escritorios](capturas/16-escritorios.jpg) |
+
 ## Instalar
 
 ```bash

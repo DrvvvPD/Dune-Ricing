@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.xfce.Notifyd
+# Dune: los avisos los da la isla (isla.py); xfce4-notifyd no debe arrancar
+Exec=/bin/false

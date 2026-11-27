@@ -482,6 +482,7 @@ class Isla(Gtk.Window):
         if not os.path.exists(FIFO):
             os.mkfifo(FIFO)
         self.publicar()
+        self.quitar_notifyd()
         Gio.bus_own_name_on_connection(self.bus, "org.freedesktop.Notifications",
                                        Gio.BusNameOwnerFlags.REPLACE,
                                        lambda *a: log("nombre adquirido"),
@@ -633,6 +634,24 @@ class Isla(Gtk.Window):
             return False
         self.elegir()
         return False
+
+    def quitar_notifyd(self):
+        """Si xfce4-notifyd tiene ya los avisos (lo arranca XFCE al iniciar), se cierra para que entre la isla."""
+        for _ in range(10):
+            try:
+                r = self.bus.call_sync("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+                                       "GetConnectionUnixProcessID",
+                                       GLib.Variant("(s)", ("org.freedesktop.Notifications",)),
+                                       GLib.VariantType("(u)"), Gio.DBusCallFlags.NONE, 1000, None)
+                pid = r.unpack()[0]
+                with open(f"/proc/{pid}/cmdline", "rb") as f:
+                    if b"xfce4-notifyd" not in f.read():
+                        return
+                log("cierro xfce4-notifyd", pid)
+                os.kill(pid, signal.SIGTERM)
+                time.sleep(0.3)
+            except Exception:
+                return                                   # nadie tiene el nombre (o no se puede saber)
 
     # ---------- historial / no molestar ----------
     def cargar_hist(self):

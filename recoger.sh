@@ -39,12 +39,17 @@ for x in xfwm4 xsettings xfce4-keyboard-shortcuts xfce4-notifyd; do
   copia .config/xfce4/xfconf/xfce-perchannel-xml/$x.xml
 done
 for a in apagado barra-dobleclic botones-raton Cairo-Dock deskwidgets esquinas-gtk isla \
-         "Picom (v12)" polybar radial reglas-ventanas selector-escritorios switcher; do
+         "Picom (v12)" picom polybar radial reglas-ventanas selector-escritorios switcher; do
   copia ".config/autostart/$a.desktop"
 done
 
 echo "== programas"
 copia .config/systemd/user/perfil-dinamico.service   # rendimiento segun carga y temperatura
+# avisos: la isla sustituye a xfce4-notifyd (servicio anulado + autoarranque oculto + D-Bus a isla.py)
+copia .config/systemd/user/xfce4-notifyd.service
+copia .config/autostart/xfce4-notifyd.desktop
+copia .local/share/dbus-1/services/org.freedesktop.Notifications.service
+copia .local/share/dbus-1/services/org.xfce.xfce4-notifyd.Notifyd.service
 for b in duneterm reglas-ventanas.py x-terminal-emulator fuente iconos inicio-escritorios.sh perfil-dinamico.py; do
   copia .local/bin/$b
 done

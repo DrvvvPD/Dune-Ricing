@@ -158,8 +158,17 @@ gsettings set org.gnome.desktop.interface cursor-theme 'macOS-Monterey' 2>/dev/n
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
 F="$HOME/.local/share/backgrounds/dune/fondo.png"
 if [ -f "$F" ]; then
-  for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep last-image); do
-    xfconf-query -c xfce4-desktop -p "$p" -s "$F"
+  PROPS=$(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep last-image || true)
+  if [ -z "$PROPS" ]; then     # escritorio sin fondo guardado aun: uno por pantalla y escritorio
+    for m in $(xrandr --listmonitors 2>/dev/null | awk 'NR>1{print $NF}'); do
+      for w in 0 1 2 3; do PROPS+=" /backdrop/screen0/monitor$m/workspace$w/last-image"; done
+    done
+  fi
+  for p in $PROPS; do
+    xfconf-query -c xfce4-desktop -p "$p" -n -t string -s "$F" 2>/dev/null \
+      || xfconf-query -c xfce4-desktop -p "$p" -s "$F" || true
+    xfconf-query -c xfce4-desktop -p "${p%last-image}image-style" -n -t int -s 5 2>/dev/null \
+      || xfconf-query -c xfce4-desktop -p "${p%last-image}image-style" -s 5 || true
   done
 fi
 # Firefox: bordes y acentos dorados (userChrome.css) en todos los perfiles
@@ -173,12 +182,12 @@ for prof in "$HOME"/.mozilla/firefox/*.default*; do
 done
 
 # El panel de XFCE se sustituye por polybar
-cat > "$HOME/.config/autostart/dune-sin-panel-xfce.desktop" <<EOF
+cat > "$HOME/.config/autostart/dune-sin-panel-xfce.desktop" <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=Dune: quitar panel de XFCE
 Comment=La barra es polybar; borra este archivo para recuperar el panel de XFCE
-Exec=sh -c 'sleep 2; xfce4-panel --quit'
+Exec=sh -c 'for i in $(seq 60); do gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner org.xfce.Panel 2>/dev/null | grep -q true && { xfce4-panel --quit; exit 0; }; sleep 0.5; done'
 X-GNOME-Autostart-enabled=true
 EOF
 
