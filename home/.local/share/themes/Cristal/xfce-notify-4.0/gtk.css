@@ -1,0 +1,25 @@
+/* Notificaciones "Cristal": mismo material que barra, menus, agenda y buscador.
+   Negro al 45 % (picom pone el desenfoque), borde 1px blanco 10 %, radio 16, Overpass. */
+#XfceNotifyWindow {
+    background-color: rgba(0, 0, 0, 0.45);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.14);
+    padding: 14px 16px;
+}
+#XfceNotifyWindow:hover { background-color: rgba(0, 0, 0, 0.55); }
+
+#XfceNotifyWindow label { color: #f5f5f7; font-family: "Overpass"; font-size: 15px; }
+#XfceNotifyWindow label#summary { font-size: 16px; font-weight: 700; color: #ffffff; }
+#XfceNotifyWindow label#body { color: #c7c7cc; }
+#XfceNotifyWindow image { color: #f5f5f7; }
+
+#XfceNotifyWindow button {
+    border: none; background-image: none; box-shadow: none;
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #f5f5f7; border-radius: 10px; padding: 6px 12px;
+}
+#XfceNotifyWindow button:hover { background-color: #ff6a00; color: #ffffff; }
+
+#XfceNotifyWindow progressbar trough { background-color: rgba(255,255,255,0.14); border-radius: 4px; min-height: 6px; border: none; }
+#XfceNotifyWindow progressbar progress { background-color: #ff6a00; border-radius: 4px; min-height: 6px; border: none; }

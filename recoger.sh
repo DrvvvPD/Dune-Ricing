@@ -47,8 +47,14 @@ echo "== programas"
 for b in duneterm reglas-ventanas.py x-terminal-emulator fuente iconos inicio-escritorios.sh; do
   copia .local/bin/$b
 done
-for a in cronometro temporizador duneterm reset-polybar; do
+for a in cronometro temporizador duneterm reset-polybar firefox; do
   copia .local/share/applications/$a.desktop
+done
+# iconos propios de las apps (terminal, Firefox Arrakis, Archivos CHOAM) en todos los tamaños
+for i in duneterm firefox-arrakis archivos-choam; do
+  for t in "$HOME"/.local/share/icons/hicolor/*/apps/$i.png; do
+    [ -e "$t" ] && copia "${t#$HOME/}"
+  done
 done
 
 echo "== fuentes (solo las de licencia libre: OFL / MIT)"
@@ -66,6 +72,7 @@ done
 echo "== temas e iconos propios"
 copia .themes/Orchis-Oro-Dark
 copia .themes/Orchis-Orange-Dark
+copia .local/share/themes/Cristal          # tema de las notificaciones de XFCE
 copia .local/share/icons/WhiteSur-oscuro --exclude=icon-theme.cache
 
 echo "== fondo"
